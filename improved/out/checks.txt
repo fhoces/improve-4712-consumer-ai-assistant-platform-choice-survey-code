@@ -1,0 +1,56 @@
+Checks of the build and of the second check, study 4712 (made-up survey answers for every survey step; public inputs for the targets)
+
+== Tests
+PASS	T8 Pew rates read from the page	age {'18-29': 0.58, '30-49': 0.41, '50-64': 0.25, '65+': 0.1}; education {'bachelors': 0.51, 'postgrad': 0.52, 'some_college': 0.33, 'hs_or_less': 0.18}; overall 0.34
+PASS	T6a r(a,e) reproduces the age gradient	largest gap 8.27e-13
+PASS	T6b r(a,e) reproduces the education gradient	largest gap 1.11e-16
+PASS	T6c RECONCILE edu_to_age keeps the age rates and scales education by one factor	age rates moved by 0.0e+00; education factors [0.996798 0.996798 0.996798 0.996798]
+PASS	T6d targets sum to 1	1.000000000000, 1.000000000000
+PASS	T4a formula (2), hand-worked example	theta 0.800000 against 0.800000; SE 0.219089 against 0.219089
+PASS	T5 primary platform, hand-made respondents (plurality, split ties, no-task kept)	got {'A': {'chatgpt': 1.0}, 'B': {'chatgpt': 0.5, 'gemini': 0.5}, 'C': {}, 'D': {'gemini': 0.5, 'claude': 0.5}, 'E': {'claude': 1.0}}
+PASS	T1 raked weights hit the age and education targets	largest gaps age_band 4.6e-11, edu_band 5.6e-17 (made-up answers)
+PASS	T2 weights have mean 1	mean weight 1 (made-up answers)
+PASS	T3 base holds the users only	base 1999, users in the file 1999, aware non-users in the file 67, non-users in the base 0
+PASS	T7 Hajek means equal a plain loop	largest gap 3.9e-16 (made-up answers)
+PASS	T4c formula (2) equals a plain loop	largest gap 2.8e-17 (made-up answers)
+PASS	T9 primary credits add to 1 (or 0 with no task)	values [0.0, 1.0]
+PASS	T10 age and education bands as Pew and the ACS codebook define them	survey cells off 0; SCHL codes off []
+PASS	T11 targets of equation (1) equal a hand computation from the ACS file and Pew's rates	largest gap 4.9e-13
+PASS	T12 written weights, joined by resp_id, hit the hand targets on hand bands	weights for the users only True; largest gap 4.5e-11 (made-up answers)
+PASS	T13 Table 1 equals a hand computation from the files (users, weights by resp_id, plurality, split ties)	largest gap 4.5e-13 percentage points (made-up answers)
+17 of 17 checks passed
+
+== Planted errors (each must fail the tests; P7 to P11 added at the second check)
+CAUGHT	P1 education margin left out of the raking	failed: T1 raked weights hit the age and education targets; T12 written weights, joined by resp_id, hit the hand targets on hand bands
+CAUGHT	P2 weights not normalized (expansion weights kept)	failed: T2 weights have mean 1
+CAUGHT	P3 aware non-users kept in the base	failed: T3 base holds the users only; T12 written weights, joined by resp_id, hit the hand targets on hand bands
+CAUGHT	P4 variance without the design effect (simple p(1-p)/n)	failed: T4a formula (2), hand-worked example; T4c formula (2) equals a plain loop; T13 Table 1 equals a hand computation from the files (users, weights by resp_id, plurality, split ties)
+CAUGHT	P5 rate surface fitted to the age gradient only	failed: T6b r(a,e) reproduces the education gradient; T11 targets of equation (1) equal a hand computation from the ACS file and Pew's rates; T12 written weights, joined by resp_id, hit the hand targets on hand bands
+CAUGHT	P6 a tie given to the first-listed platform	failed: T5 primary platform, hand-made respondents (plurality, split ties, no-task kept); T13 Table 1 equals a hand computation from the files (users, weights by resp_id, plurality, split ties)
+CAUGHT	P7 wrong merge key: weights joined to the Table 1 rows by sorted resp_id	failed: T13 Table 1 equals a hand computation from the files (users, weights by resp_id, plurality, split ties)
+CAUGHT	P8 wrong band: the survey answer Associate degree put with bachelor's	failed: T10 age and education bands as Pew and the ACS codebook define them; T12 written weights, joined by resp_id, hit the hand targets on hand bands
+CAUGHT	P9 wrong band: ACS SCHL 20 (associate's degree) put with bachelor's	failed: T10 age and education bands as Pew and the ACS codebook define them; T11 targets of equation (1) equal a hand computation from the ACS file and Pew's rates; T12 written weights, joined by resp_id, hit the hand targets on hand bands
+CAUGHT	P10 wrong band: survey ages shifted by one year (29 goes to 30-49)	failed: T10 age and education bands as Pew and the ACS codebook define them; T12 written weights, joined by resp_id, hit the hand targets on hand bands
+CAUGHT	P11 shares over all respondents (aware non-users counted as 0)	failed: T13 Table 1 equals a hand computation from the files (users, weights by resp_id, plurality, split ties)
+11 of 11 planted errors caught
+
+== Every switch alternative runs (made-up answers; no share printed)
+runs	TIE_RULE=split	base 1999	Kish deff 1.081 (made-up answers)
+runs	TIE_RULE=none	base 1999	Kish deff 1.081 (made-up answers)
+runs	TIE_RULE=drop	base 1756	Kish deff 1.088 (made-up answers)
+runs	TIE_RULE=random	base 1999	Kish deff 1.081 (made-up answers)
+runs	PRIMARY_RULE=plurality	base 1999	Kish deff 1.081 (made-up answers)
+runs	PRIMARY_RULE=strict_majority	base 1999	Kish deff 1.081 (made-up answers)
+runs	NO_TASK=none	base 1999	Kish deff 1.081 (made-up answers)
+runs	NO_TASK=drop	base 1990	Kish deff 1.080 (made-up answers)
+runs	RECONCILE=edu_to_age	base 1999	Kish deff 1.081 (made-up answers)
+runs	RECONCILE=age_to_edu	base 1999	Kish deff 1.081 (made-up answers)
+runs	RECONCILE=both_to_overall	base 1999	Kish deff 1.081 (made-up answers)
+
+== Diagnostics on the public inputs
+PASS	D1 RECONCILE=age_to_edu leaves the targets unchanged	largest gap 1.1e-16 against edu_to_age
+PASS	D1 RECONCILE=both_to_overall leaves the targets unchanged	largest gap 1.1e-16 against edu_to_age
+NOTE	D2 cells of r(a,e) above 1 (multiplicative fit of the frozen method)	[('18-29', 'postgrad', 1.0986)]
+
+== Clean copy (mktemp -d: code, inputs and test scripts only; made-up panel regenerated; files compared: survey.csv, targets.txt, MADEUP-table1.csv, MADEUP-weights.csv, MADEUP-summary.txt)
+clean_ok=1 17 of 17 checks passed; 11 of 11 planted errors caught

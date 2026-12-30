@@ -1,0 +1,32 @@
+AI-user targets of section 3.2 (public inputs: ACS 2024 PUMS, Pew 2025)
+Pew overall 0.34; population-weighted mean of the age rates 0.3359, of the education rates 0.3369; RECONCILE = edu_to_age
+
+N(a, e), adults (ACS 2024 PUMS, PWGTP)
+edu_band  hs_or_less  some_college  bachelors  postgrad
+age_band                                               
+18-29       22584032      17738596   10526939   2715911
+30-49       28788592      24285648   22123217  15134742
+50-64       23359038      17267289   12811316   8660551
+65+         24961210      16846096   10767831   8670500
+
+r(a, e), fitted adoption surface
+edu_band  hs_or_less  some_college  bachelors  postgrad
+age_band                                               
+18-29         0.3372        0.5991     0.9349    1.0986
+30-49         0.2028        0.3604     0.5624    0.6609
+50-64         0.1318        0.2342     0.3655    0.4295
+65+           0.0542        0.0963     0.1503    0.1766
+
+pi_AI(age band)
+age_band
+18-29    0.3461
+30-49    0.4126
+50-64    0.1730
+65+      0.0682
+
+pi_AI(education band)
+edu_band
+hs_or_less      0.1993
+some_college    0.2790
+bachelors       0.3185
+postgrad        0.2032

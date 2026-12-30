@@ -1,0 +1,16 @@
+id	switch	default	place in the paper	alternatives or note
+C1	AGE_BANDS	Pew bands 18-29, 30-49, 50-64, 65+	section 3.2 (r(a,e) fitted to Pew's age gradient); bands not printed	Table 7 bands cannot be used without splitting a Pew rate
+C2	EDU_BANDS	Pew's four: high school or less; some college incl. associate's; bachelor's; postgraduate (ACS SCHL 1-17, 18-20, 21, 22-24)	section 3.2; bands not printed	-
+C3	PEW_FILE	Pew Research Center, 25 June 2025, ever used ChatGPT by age and by education	section 3.2 and reference list (Pew Research Center, 2025)	the paper calls it AI-assistant adoption; no other Pew page is cited
+C4	RATE_SEED	constant seed, tolerance 1e-12	section 3.2 (iterative proportional fitting)	one cell of the fitted surface is above 1 (diagnostic D2)
+C5	RECONCILE	edu_to_age	section 3.2 (marginals of r reproduce both gradients)	age_to_edu, both_to_overall: targets unchanged (diagnostic D1)
+C6	ACS_UNIVERSE	all persons 18 and older, group quarters included	section 3.2 (adult population)	-
+C7	equation (1)	pi_AI(x) proportional to sum of N(a,e) r(a,e) over cells in band x	section 3.2, equation (1)	stated
+C8	RAKE_MARGINS, TRIM	age and education; no trimming; tolerance 1e-10	section 3.2 (default weight for user-level estimates)	industry margin of the alternative weight not built
+C9	NORMALIZE	weights scaled to mean 1; Kish design effect reported	section 3.2 and appendix A.1 (design effect 1.13, effective n about 1,800)	scale does not change the shares or formula (2)
+C10	BASE	users with past-month use of at least one assistant; aware non-users dropped	section 3.1	their number is not printed
+C11	PRIMARY_RULE	plurality of completed task categories	footnotes 1 and 2 (majority of tasks; per-task primary)	strict_majority
+C12	TIE_RULE	split: 1/k to each of k tied platforms	not stated	none, drop, random
+C13	NO_TASK	kept in the base with no primary	not stated	drop
+C14	MISSING_DEMOG	stop	not stated	-
+C15	Z, formula (2)	1.96; n/(n-1) sum w^2 (y - theta)^2 / (sum w)^2	section 3.3, equation (2)	stated

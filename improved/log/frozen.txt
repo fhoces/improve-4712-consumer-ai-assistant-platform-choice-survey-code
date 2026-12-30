@@ -1,0 +1,79 @@
+FROZEN NOTE, study 4712, "Platform Choice, Trust, and Privacy in the Consumer AI Assistant Market" (Zou, 2026), arXiv 2607.15134 version 1
+Clock (command date, pasted as printed): Tue Dec 29 16:42:12 PST 2026
+
+ROUTE
+Route 3: code of ours written from the paper; the survey answers are private (not published, the full report sits behind a contact form,
+never filled). Level 4 at most, mark "our code, never run on the authors' data". Made-up answers never count and no share of them is reported.
+Search for materials published since the score (29 December 2026): gh search repos (two queries, 0 results), a DataCite search by title
+and author (0 candidates), arXiv abstract page (version 1 only, no ancillary files, no code or data link). Nothing new.
+
+MAIN NUMBER AND ITS PLACE
+ChatGPT primary share among AI-assistant users: 58.2 percent, 95 percent half-width 2.3 (Table 1, page 4; repeated in Table 6,
+appendix A.1, row "Age + education (default)", design effect 1.13, effective n about 1,800). Gemini 25.4 +- 2.1 (Table 1).
+It cannot be matched: the answers are private. The match rule is written for completeness: within 4 percent in levels and the same
+direction; AND, when the number has one or two digits or the band would also pass a wrong variant or "no effect", it must round to the
+printed digits. Both conditions hold together.
+Side result at the same level, NOT built: 11.20 dollars a month to avoid human review (Table 5, conditional logit of section 3.4; the price
+levels shown to respondents are not printed).
+
+WHAT I HAD SEEN BEFORE THIS NOTE
+The paper (sections 3.1 to 3.3, Table 1, footnotes 1 and 2, appendix A.1 Table 6, Table 7). The Pew page and the ACS tabulation (inputs
+below; I read the Pew rates and the ACS adult total, 267,241,508, nothing else). No run of any code on survey answers, real or made-up.
+
+INPUTS (public)
+I1 ACS 2024 1-year PUMS, persons, weighted by PWGTP, Census Bureau API, tabulated by SCHL within eight fine age bands
+   (18-24, 25-29, 30-34, 35-44, 45-49, 50-54, 55-64, 65-99), request https://api.census.gov/data/2024/acs/acs1/pums?tabulate=weight(PWGTP)&col+SCHL&AGEP=lo:hi
+   (key read at run time, never stored). Release: ACS 2024 1-year PUMS as served on 29 December 2026.
+I2 Pew Research Center, "34% of U.S. adults have used ChatGPT, about double the share in 2023", 25 June 2025, the paper's reference
+   "Pew Research Center (2025)". Rates of having ever used ChatGPT by age (under 30, 30-49, 50-64, 65+) and education (high school or less,
+   some college, bachelor's only, postgraduate), and the overall 34 percent. Extracted at run time from the saved page; not typed in code.
+I3 Survey answers: private. A required input file `survey.csv` (columns listed in code/settings.py). Tests use made-up answers only.
+
+CHOICES THE PAPER LEAVES OPEN (switch name in code/settings.py; default; why)
+C1 AGE_BANDS for the targets and the raking: Pew bands 18-29, 30-49, 50-64, 65+. Why: section 3.2 fits r(a,e) to "Pew ... adoption rates by
+   age", so the age bands must be Pew's. Alternative "table7" (18-24 ... 65+, the reporting bands of Table 7) is not possible without
+   splitting a Pew rate; not offered.
+C2 EDU_BANDS: Pew's four. ACS SCHL 1-17 high school or less (GED included), 18-20 some college (associate's included), 21 bachelor's,
+   22-24 postgraduate. Survey item mapped the same way.
+C3 PEW_MEASURE: "ever used ChatGPT" (the measure of the cited page; the paper calls it AI-assistant adoption). No other Pew page is cited.
+C4 RATE_SURFACE_SEED: constant seed for the iterative proportional fitting of r(a,e) (no age-education interaction beyond the two gradients).
+   Tolerance 1e-12 on the margins, at most 10,000 passes.
+C5 RECONCILE: the age and education gradients need not imply the same adult total of users. Default "edu_to_age": the education rates are
+   scaled by one common factor so that their population-weighted mean equals that of the age rates. Alternatives "age_to_edu",
+   "both_to_overall" (both scaled to Pew's overall 34 percent). Section 3.2 says only that the marginals of r reproduce both gradients.
+C6 ACS_UNIVERSE: all persons 18 and older in the PUMS, group quarters included ("adult population", section 3.2).
+C7 Equation (1) for x = age band or education band: pi_AI(x) proportional to the sum over cells of N(a,e) r(a,e) in that band.
+C8 RAKE: iterative proportional fitting of the survey weights to the age and education targets of C7, base weight 1, tolerance 1e-10,
+   at most 1,000 passes, no trimming (the paper states none). The industry margin of the alternative weight (RTPS sector rates) is NOT built:
+   it is not the default for user-level estimates (section 3.2) and the RTPS sector table is not printed.
+C9 NORMALIZE: weights scaled to mean 1 (sum n). The Hajek mean and formula (2) do not depend on the scale; the design effect is reported as
+   Kish's n * sum(w^2) / (sum w)^2 (the paper's 1.13 is of this kind: effective n = n / deff, 1,999 / 1.13 = about 1,770, "about 1,800").
+C10 BASE: respondents with past-month use of at least one AI assistant; aware non-users are dropped (section 3.1). Their number is not printed.
+C11 PRIMARY_RULE: from the per-task primary platform of each completed task category (footnotes 1 and 2), the platform named for the most
+   categories ("plurality"). Why: Table 1's primary shares add to 98.2 percent, so nearly every user has a primary; a strict majority of
+   completed categories would leave many of the 43 percent who route tasks to two or more platforms (section 5.2) without one.
+   Alternative "strict_majority" (more than half of completed categories).
+C12 TIE_RULE (the rule for a user with no single platform that handles most tasks; not stated): "split", credit 1/k to each of k tied
+   platforms. Alternatives: "none" (no primary, kept in the base with 0), "drop" (out of the base), "random" (one tied platform drawn with
+   a fixed seed).
+C13 NO_TASK: a user who completed no task category stays in the base with no primary (0 for every platform). Alternative "drop".
+C14 MISSING_DEMOG: a blank age or education stops the run with a clear message (Prolific supplies both; the paper reports no imputation).
+C15 Variance: formula (2), n/(n-1) * sum w_i^2 (y_i - theta)^2 / (sum w_i)^2, half-width 1.96 * SE (section 3.3).
+
+MADE-UP ANSWERS (tests only)
+1,999 users plus a small set of aware non-users (the paper prints no count; the generator draws a number of its own). Age groups sized as
+the sample counts of Table 7 (265, 621, 559, 319, 163, 72; these describe the sample, not a result). Platform probabilities are arbitrary
+and are not the printed shares. No printed result goes into the generator or the made-up file. Blanks where a task was not completed.
+
+TESTS THAT MUST FAIL (planted errors, each run on a copy of the code)
+P1 a margin left out of the raking (education): the raked weighted education shares must miss the targets.
+P2 weights not normalized: the mean weight must be 1.
+P3 aware non-users kept in the base: the base must hold only users (n = 1,999 on the made-up file, and no non-user id).
+P4 the variance without the design effect (simple p(1-p)/n): fails a hand-worked example with unequal weights and the ratio test
+   SE / SE_simple = sqrt(deff) (within 10 percent, made-up data).
+P5 the rate surface fitted to the age gradient only: the education marginals of r must reproduce the (reconciled) Pew rates.
+P6 a tie given to the first-listed platform under TIE_RULE "split": fails the hand-worked primary-platform example.
+
+ADDED Tue Dec 29 16:47:31 PST 2026: after the first run on made-up answers, the Aware and Used columns of Table 1 were added to the output (same estimator and formula (2), the 0/1 answers aware_<platform> and used_<platform>). No choice above changed. Diagnostics found afterwards: RECONCILE does not move the targets (a common factor cancels in equation (1)); the fitted r(a,e) is 1.10 in one cell (18-29, postgraduate); the method is kept as frozen.
+
+NOTE ADDED 29 December 2026, repository copy only: the name of an internal search script of the census project is replaced by a description. No quote of the paper of 12 or more words was found in this note. Nothing else changed.

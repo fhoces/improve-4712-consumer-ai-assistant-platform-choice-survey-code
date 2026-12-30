@@ -1,0 +1,11 @@
+__pycache__/
+*.pdf
+*.zip
+improved/inputs/*.html
+improved/inputs/survey.csv
+improved/test/fake-inputs/
+improved/test/fake-out/
+improved/out/MADEUP-*
+improved/out/table1.csv
+improved/out/weights.csv
+improved/out/summary.txt
