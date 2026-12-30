@@ -5,8 +5,8 @@
 | Study | Platform Choice, Trust, and Privacy in the Consumer AI Assistant Market |
 | Authors | Jennifer Zou, 2026 |
 | Version used | arXiv version 1, 16 July 2026, https://arxiv.org/abs/2607.15134v1 |
-| Census score before | 3 of 7: method described in detail: the survey of 1,999 US adults, its weights raked to census and survey targets and the weighted shares with their variance are stated step by step; no code, survey answers or result files are published |
-| Census score after | 4 of 7: code for the chain from survey answers to Table 1, written from the paper, with the weighting targets built from public Census and Pew files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail: the survey of 1,999 US adults, its weights raked to census and survey targets and the weighted shares with their variance are stated step by step; no code, survey answers or result files are published |
+| Census score after | 3 of 6: code for the chain from survey answers to Table 1, written from the paper, with the weighting targets built from public Census and Pew files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 5.76 dollars at API list prices: 2.64 for the searches, the code and its checks and 3.12 for the second check and this repository |
